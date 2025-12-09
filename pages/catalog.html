@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - EntregaTudo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/catalog.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-brand" onclick="window.location.href='../index.html'">
+                    <div class="logo">📦</div>
+                    <span class="brand-name">EntregaTudo</span>
+                </div>
+                <button class="cart-button" onclick="toggleCart()">
+                    🛒 <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="catalog-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Categorias -->
+            <div class="sidebar-section">
+                <h3>Categorias</h3>
+                <div class="categories-list">
+                    <button class="category-btn active" onclick="filterByCategory('tech')">
+                        📱 Tecnologia
+                    </button>
+                    <button class="category-btn" onclick="filterByCategory('food')">
+                        🍕 Gastronomia
+                    </button>
+                    <button class="category-btn" onclick="filterByCategory('fashion')">
+                        👕 Moda
+                    </button>
+                    <button class="category-btn" onclick="filterByCategory('books')">
+                        📚 Livros
+                    </button>
+                    <button class="category-btn" onclick="filterByCategory('home')">
+                        🏠 Casa
+                    </button>
+                </div>
+            </div>
+
+            <!-- Localização -->
+            <div class="sidebar-section location-section">
+                <h3>📍 Localização</h3>
+                <div class="form-group">
+                    <label>Endereço</label>
+                    <input type="text" placeholder="Rua, número, complemento" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select class="form-input" onchange="updateDeliveryTime()">
+                        <option value="DF">Distrito Federal</option>
+                        <option value="SP">São Paulo</option>
+                        <option value="RJ">Rio de Janeiro</option>
+                        <option value="MG">Minas Gerais</option>
+                        <option value="BA">Bahia</option>
+                        <option value="RS">Rio Grande do Sul</option>
+                        <option value="PR">Paraná</option>
+                        <option value="SC">Santa Catarina</option>
+                        <option value="GO">Goiás</option>
+                        <option value="MT">Mato Grosso</option>
+                        <option value="MS">Mato Grosso do Sul</option>
+                        <option value="ES">Espírito Santo</option>
+                        <option value="PE">Pernambuco</option>
+                        <option value="CE">Ceará</option>
+                        <option value="PA">Pará</option>
+                        <option value="AM">Amazonas</option>
+                        <option value="MA">Maranhão</option>
+                        <option value="PI">Piauí</option>
+                        <option value="RN">Rio Grande do Norte</option>
+                        <option value="PB">Paraíba</option>
+                        <option value="AL">Alagoas</option>
+                        <option value="SE">Sergipe</option>
+                        <option value="AC">Acre</option>
+                        <option value="RO">Rondônia</option>
+                        <option value="RR">Roraima</option>
+                        <option value="AP">Amapá</option>
+                        <option value="TO">Tocantins</option>
+                    </select>
+                </div>
+                <div class="delivery-info">
+                    <p class="delivery-time">Entrega em 1 dia</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="products-section">
+            <div class="products-grid" id="productsGrid">
+                <!-- Produtos serão carregados via JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Carrinho</h2>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Seu carrinho está vazio</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-section">
+                <span>Total:</span>
+                <span class="cart-total">R$ 0,00</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/catalog.js"></script>
+</body>
+</html>

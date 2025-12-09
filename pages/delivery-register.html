@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Entregador - EntregaTudo</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/forms.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-brand" onclick="window.location.href='../index.html'">
+                    <div class="logo">📦</div>
+                    <span class="brand-name">EntregaTudo</span>
+                </div>
+                <button class="btn btn-outline" onclick="window.location.href='../index.html'">
+                    ← Voltar
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="form-container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>🚚 Seja um Entregador</h1>
+                <p>Junte-se à nossa equipe e ganhe dinheiro fazendo entregas</p>
+            </div>
+
+            <form id="deliveryForm" onsubmit="return submitForm('deliveryForm', '../index.html')">
+                <!-- Informações Pessoais -->
+                <div class="form-section">
+                    <h3>👤 Informações Pessoais</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nome Completo *</label>
+                            <input type="text" name="name" placeholder="João Silva" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CPF *</label>
+                            <input type="text" name="cpf" placeholder="123.456.789-00" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" placeholder="joao@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone *</label>
+                            <input type="tel" name="phone" placeholder="(11) 98765-4321" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Localização -->
+                <div class="form-section">
+                    <h3>📍 Localização</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cidade *</label>
+                            <input type="text" name="city" placeholder="São Paulo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Estado *</label>
+                            <input type="text" name="state" placeholder="SP" maxlength="2" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiência e Veículo -->
+                <div class="form-section">
+                    <h3>🚚 Experiência e Veículo</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Experiência como Entregador *</label>
+                            <select name="experience" onchange="calculateSalary()" required>
+                                <option value="">Selecione...</option>
+                                <option value="0-6">Sem experiência (0-6 meses)</option>
+                                <option value="6-12">6-12 meses</option>
+                                <option value="1-2">1-2 anos</option>
+                                <option value="2-5">2-5 anos</option>
+                                <option value="5+">Mais de 5 anos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de Veículo *</label>
+                            <select name="vehicle" onchange="calculateSalary()" required>
+                                <option value="">Selecione...</option>
+                                <option value="bicicleta">Bicicleta</option>
+                                <option value="eletrica">Bicicleta Elétrica</option>
+                                <option value="moto">Motocicleta</option>
+                                <option value="carro">Carro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Entregas por Mês (Estimado) *</label>
+                        <select name="deliveriesPerMonth" onchange="calculateSalary()" required>
+                            <option value="">Selecione...</option>
+                            <option value="0-50">0-50 entregas</option>
+                            <option value="50-100">50-100 entregas</option>
+                            <option value="100-200">100-200 entregas</option>
+                            <option value="200+">200+ entregas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Estimativa de Salário -->
+                <div class="salary-section">
+                    <h3>💰 Estimativa de Ganho Mensal</h3>
+                    <div class="salary-details">
+                        <div class="salary-row">
+                            <span>Salário Base:</span>
+                            <span id="baseSalary">R$ 0,00</span>
+                        </div>
+                        <div class="salary-row">
+                            <span>Multiplicador de Experiência:</span>
+                            <span id="multiplier">1.00x</span>
+                        </div>
+                        <div class="salary-row">
+                            <span>Bônus por Volume:</span>
+                            <span id="bonus">R$ 0,00</span>
+                        </div>
+                        <div class="salary-row total">
+                            <span>Total Estimado:</span>
+                            <span class="salary-estimate">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                    Enviar Candidatura
+                </button>
+
+                <p class="form-footer">
+                    Já é entregador? <a href="../index.html">Faça login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/delivery.js"></script>
+</body>
+</html>
